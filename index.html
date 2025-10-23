@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Smart Education Site</title>
+  <style>
+    /* ======= Global Style ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* ======= Navigation Bar ======= */
+    nav {
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffe600;
+    }
+
+    /* ======= Sections ======= */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #home {
+      background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      padding: 100px 20px;
+    }
+
+    #home h1 {
+      font-size: 2.5rem;
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    #courses .course {
+      display: inline-block;
+      background: white;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 250px;
+      transition: 0.3s;
+    }
+
+    #courses .course:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    #courses .course h3 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    /* ======= Contact Form ======= */
+    form {
+      max-width: 400px;
+      margin: auto;
+      text-align: left;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    form button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #0056b3;
+    }
+
+    footer {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    /* ======= Responsive ======= */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        display: none;
+      }
+      nav ul.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">SmartEdu</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#admin">Admin Detail</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <h1>Welcome to vps computer</h1>
+    <p>Township ,Begusarai</p>
+  </section>
+
+  <section id="admin">
+    <h2>👨‍💼 Admin Detail</h2>
+    <p><strong>Name:</strong> Rahul Sharma</p>
+    <p><strong>Email:</strong> admin@smartedu.com</p>
+    <p><strong>Contact:</strong> +91 9876543210</p>
+  </section>
+
+  <section id="courses">
+    <h2>🎓 Our Courses</h2>
+    <div class="course">
+      <h3>Web Development</h3>
+      <p>HTML, CSS, JavaScript aur React sikhiye aur website banana seekhiye.</p>
+    </div>
+    <div class="course">
+      <h3>Data Science</h3>
+      <p>Python, Machine Learning aur AI ke concepts samajhiye.</p>
+    </div>
+    <div class="course">
+      <h3>Graphic Design</h3>
+      <p>Photoshop, Canva aur Illustrator me apna creative career shuru kijiye.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>📞 Contact Us</h2>
+    <form>
+      <label>Naam:</label>
+      <input type="text" placeholder="Apna naam likhiye" required />
+      <label>Email:</label>
+      <input type="email" placeholder="Apna email likhiye" required />
+      <label>Message:</label>
+      <textarea rows="4" placeholder="Apna sandesh likhiye" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 SmartEdu | All Rights Reserved
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
